@@ -33,7 +33,7 @@ function loader() {
   const eyebrow = document.querySelector('[data-load="eyebrow"]');
   const ups = document.querySelectorAll('[data-load="fade-up"]');
   const lefts = document.querySelectorAll('[data-load="fade-left"]');
-  const imageWrap = document.querySelector('[data-load="image-reveal"]');
+  const imageWraps = document.querySelectorAll('[data-load="image-reveal"]'); // Changed to querySelectorAll
   const scales = document.querySelectorAll('[data-load="scale-in"]');
 
   let tl = gsap.timeline({
@@ -112,26 +112,28 @@ function loader() {
     );
   }
 
-  if (imageWrap) {
-    const overlay = imageWrap.querySelector(".hero_home_overlay");
-    const image = imageWrap.querySelector(".hero_home_base");
+  if (imageWraps.length) {
+    imageWraps.forEach((imageWrap) => {
+      const overlay = imageWrap.querySelector(".hero_home_overlay");
+      const image = imageWrap.querySelector(".hero_home_base");
 
-    tl.to(
-      overlay,
-      {
-        height: "0%",
-        borderRadius: "0 0 100% 100%",
-        ease: easeBase,
-      },
-      0.3
-    ).to(
-      image,
-      {
-        scale: 1,
-        ease: easeBase,
-      },
-      0.3
-    );
+      tl.to(
+        overlay,
+        {
+          height: "0%",
+          borderRadius: "0 0 100% 100%",
+          ease: easeBase,
+        },
+        0.3
+      ).to(
+        image,
+        {
+          scale: 1,
+          ease: easeBase,
+        },
+        0.3
+      );
+    });
   }
 
   if (scales.length) {
