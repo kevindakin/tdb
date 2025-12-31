@@ -37,7 +37,7 @@ function testimonialsCarousel() {
       watchOverflow: true,
       centeredSlides: true,
       autoplay: {
-        delay: 6000,
+        delay: 9000,
         pauseOnMouseEnter: true,
       },
       navigation: {
